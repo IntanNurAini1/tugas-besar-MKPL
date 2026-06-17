@@ -60,3 +60,13 @@ jobs:
            uses: github/codeql-action/autobuild@v3
          - name: Perform CodeQL Analysis
            uses: github/codeql-action/analyze@v3
+
+  deploy:
+    name: 4. Continuous Deployment (Deploy)
+    needs: inspect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Production
+        run: |
+          echo "Triggering deployment..."
+          curl -X POST "${{ secrets.DEPLOY_HOOK_URL }}"
